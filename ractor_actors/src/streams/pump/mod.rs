@@ -78,7 +78,7 @@ where
 
         tracing::trace!("Streamer forwarding item: last {last}");
 
-        cast!(state.who, (state.fn_map)(item))?;
+        cast!(state.who, (state.fn_map)(item)).map_err(|e| e.map(|_| ()))?;
 
         let signal = if last {
             IterationResult::End

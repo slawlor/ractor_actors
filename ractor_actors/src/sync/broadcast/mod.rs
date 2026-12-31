@@ -93,7 +93,7 @@ where
                 self.ar.get_id()
             }
             fn send(&self, t: T2) -> Result<(), ActorProcessingErr> {
-                self.ar.cast(t)?;
+                self.ar.cast(t).map_err(|e| e.map(|_| ()))?;
                 Ok(())
             }
         }
